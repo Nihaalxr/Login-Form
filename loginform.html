@@ -1,196 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Registration Form</title>
-  <style>
-    :root{
-      --bg:#f3f6fb; --card:#ffffff; --accent:#4f46e5; --muted:#6b7280; --error:#ef4444;
-    }
-    *{box-sizing:border-box}
-    body{
-      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-      background:linear-gradient(180deg, var(--bg), #eef2ff 60%);
-      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px;
-    }
-    .card{
-      width:100%; max-width:720px; background:var(--card); border-radius:12px; box-shadow:0 8px 30px rgba(15,23,42,0.08); padding:28px;
-      display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;
-    }
-    .card h2{margin:0 0 8px 0; font-size:20px}
-    .lead{color:var(--muted); font-size:14px; margin-bottom:16px}
+    
+    <title>Login Form</title>
 
-    label{display:block; font-size:13px; margin-bottom:6px; color:#111827}
-    input[type=text], input[type=email], input[type=password], input[type=tel], input[type=date], select, textarea{
-      width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6e9ef; background:#fff; font-size:14px;
-    }
-    .full{grid-column:1 / -1}
-
-    .field{margin-bottom:12px}
-    .row{display:flex; gap:12px}
-    .small{flex:1}
-
-    .actions{grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px}
-    .btn{
-      background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600; box-shadow:0 6px 18px rgba(79,70,229,0.18);
-    }
-    .btn:disabled{opacity:0.6; cursor:not-allowed}
-
-    .muted{color:var(--muted); font-size:13px}
-    .terms{display:flex; gap:10px; align-items:center}
-    .error{color:var(--error); font-size:13px; margin-top:6px}
-
-    /* Responsive */
-    @media (max-width:700px){
-      .card{grid-template-columns:1fr}
+<style>
+       form {
+        max-width: 400px;
+        margin: auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
 
-    /* small success message */
-    .toast{position:fixed; right:20px; bottom:20px; background:#111827;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(17,24,39,0.4);display:none}
-  </style>
+     body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+     label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+    }
+    
+     input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+     input[type="submit"],input[type="reset"] {
+        width: calc(50% - 10px);
+        padding: 10px;
+        border-radius: 4px;
+        border: none;
+        background-color: #109930;
+        color: white;
+        cursor: pointer;
+    }
+
+     input[type="reset"]{
+        background-color: #dc3545;  width: calc(50% - 10px);
+        
+    }
+
+   input[type="submit"]:hover {
+   opacity: 0.8;
+   transition: 0.1s;
+}
+ input[type="reset"]:hover {
+   opacity: 0.8;
+   transition: 0.1s;
+}
+    
+    
+  .align{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+    
+</style>
+
 </head>
 <body>
-  <form id="regForm" class="card" novalidate>
-    <div>
-      <h2>Create your account</h2>
-      <p class="lead">Join us — please fill in the details below. We'll never share your information.</p>
+    <h1>REGISTRATION FORM</h1>
+    <form action="#" method="post">
+        <label for="name">First Name:</label>
+        <input type="text" id="name" name="name" placeholder="First name" required><br><br>
 
-      <div class="field">
-        <label for="fullname">Full name</label>
-        <input id="fullname" name="fullname" type="text" placeholder="e.g. Anita Sharma" required />
-        <div class="error" data-for="fullname"></div>
-      </div>
+        <label for="name">Last Name:</label>
+        <input type="text" id="name" name="name" placeholder="Last name" required><br><br>
+       
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="example@gmail.com" required><br><br>
+        
+        <label for="password">Password:</label>
+        <input type="text" id="password" name="password" placeholder="8chars" required> <br><br>
 
-      <div class="row" style="margin-bottom:12px">
-        <div class="small">
-          <label for="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" />
-          <div class="error" data-for="phone"></div>
+        <label for="phone">Phone No:</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required> <br><br>
+        
+        <label for="city">City:</label>
+    <select name="city" id="city">
+        <option value="">Select</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Madurai">Madurai</option>
+        <option value="Coimbatore">Coimbatore</option>
+    </select> <br><br>
+
+    <label for="gender">Gender:</label>
+    <div class="align">
+    <input type="radio" id="male" name="male" value="male">
+    <label for="male">Male</label> 
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">Female</label> <br><br>
         </div>
-        <div class="small">
-          <label for="dob">Date of birth</label>
-          <input id="dob" name="dob" type="date" />
-          <div class="error" data-for="dob"></div>
-        </div>
-      </div>
+        <label for="dob">DOB</label>
+        <input type="date" id="dob" name="dob"> <br><br>
 
-      <div class="field">
-        <label for="gender">Gender</label>
-        <select id="gender" name="gender">
-          <option value="">Choose (optional)</option>
-          <option>Female</option>
-          <option>Male</option>
-          <option>Non-binary</option>
-          <option>Prefer not to say</option>
-        </select>
-      </div>
-
-    </div>
-
-    <div>
-      <div class="field full">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" placeholder="you@domain.com" required />
-        <div class="error" data-for="email"></div>
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" placeholder="Create a password" required />
-        <div class="muted">Minimum 8 characters, include letters & numbers.</div>
-        <div class="error" data-for="password"></div>
-      </div>
-
-      <div class="field">
-        <label for="confirm">Confirm password</label>
-        <input id="confirm" name="confirm" type="password" placeholder="Repeat password" required />
-        <div class="error" data-for="confirm"></div>
-      </div>
-
-      <div class="field full">
-        <label for="bio">Short bio (optional)</label>
-        <textarea id="bio" name="bio" rows="3" placeholder="Tell us a bit about yourself"></textarea>
-      </div>
-
-      <div class="field full terms">
-        <input id="terms" name="terms" type="checkbox" />
-        <label for="terms" class="muted">I agree to the <a href="#">terms of service</a> and <a href="#">privacy policy</a>.</label>
-      </div>
-
-      <div class="actions full">
-        <div class="muted">Already have an account? <a href="#">Sign in</a></div>
-        <button id="submitBtn" class="btn" type="submit">Register</button>
-      </div>
-    </div>
-
-    <div id="toast" class="toast">Registration successful ✔</div>
-  </form>
-
-  <script>
-    // Simple client-side validation
-    const form = document.getElementById('regForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const toast = document.getElementById('toast');
-
-    function showError(field, message){
-      const el = document.querySelector('[data-for="'+field+'"]');
-      if(!el) return;
-      el.textContent = message || '';
-    }
-
-    function validateEmail(email){
-      // conservative regex for demonstration
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    function validatePassword(p){
-      return p.length >= 8 && /[A-Za-z]/.test(p) && /[0-9]/.test(p);
-    }
-
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      // clear previous errors
-      ['fullname','email','password','confirm','phone','dob'].forEach(f => showError(f, ''));
-
-      const data = new FormData(form);
-      const fullname = data.get('fullname')?.trim();
-      const email = data.get('email')?.trim();
-      const password = data.get('password') || '';
-      const confirm = data.get('confirm') || '';
-      const phone = data.get('phone')?.trim();
-      const dob = data.get('dob');
-      const terms = data.get('terms');
-
-      let valid = true;
-
-      if(!fullname){ showError('fullname','Please enter your full name'); valid = false; }
-      if(!email){ showError('email','Email is required'); valid = false; }
-      else if(!validateEmail(email)){ showError('email','Enter a valid email'); valid = false; }
-      if(!password){ showError('password','Password is required'); valid = false; }
-      else if(!validatePassword(password)){ showError('password','Password must be 8+ chars and include letters & numbers'); valid = false; }
-      if(confirm !== password){ showError('confirm','Passwords do not match'); valid = false; }
-
-      // optional phone check (basic)
-      if(phone && !/^\+?[0-9\-\s]{7,20}$/.test(phone)){ showError('phone','Enter a valid phone number'); valid = false; }
-
-      if(!terms){ showError('confirm','You must agree to the terms to register'); valid = false; }
-
-      if(!valid) return;
-
-      // Simulate server submission
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Registering...';
-
-      setTimeout(()=>{
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Register';
-        // show toast
-        toast.style.display = 'block';
-        setTimeout(()=> toast.style.display = 'none', 3500);
-        form.reset();
-      }, 1000);
-    });
-  </script>
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear Form">
+        
+        
+    </form>
 </body>
 </html>
